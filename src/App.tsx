@@ -7,7 +7,7 @@ import ToolWorkspace from "./ToolWorkspaces";
 import { categories, categoryBySlug, tools, toolById, toolsInCategory } from "./data";
 import type { CategoryId, ToolDefinition } from "./data";
 
-const siteOrigin = "https://utivora.pages.dev";
+const siteOrigin = "https://utivora-sfd.pages.dev";
 function Icon({ name, size = 20, strokeWidth = 1.8 }: { name: string; size?: number; strokeWidth?: number }) {
   const Component = (Icons as unknown as Record<string, LucideIcon>)[name] || Icons.Sparkles;
   return <Component size={size} strokeWidth={strokeWidth} aria-hidden="true" />;

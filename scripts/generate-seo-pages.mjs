@@ -21,7 +21,7 @@ const routes = [
   ...tools.map((t) => ({ path: "/tools/" + t.id, title: t.name + " — Free Online Utility", description: t.description + " Use this free browser-based tool on Utivora.", type: "SoftwareApplication", applicationCategory: "UtilitiesApplication", operatingSystem: "Any", isAccessibleForFree: true })),
   { path: "/about", title: "About Utivora — Built for a Smarter Web", description: "Learn about Utivora's browser-first online utility platform and its approach to useful, accessible tools.", type: "AboutPage" },
   { path: "/contact", title: "Contact Utivora", description: "Prepare feedback, bug reports and suggestions for the Utivora utility platform.", type: "ContactPage" },
-  { path: "/help", title: "Utivora Help and Support", description: "Find answers, learn how Utivora tools work and understand how to report an issue.", type: "FAQPage" },
+  { path: "/help", title: "Utivora Help and Support", description: "Find answers, learn how Utivora tools work and understand how to report an issue.", type: "WebPage" },
   { path: "/privacy-policy", title: "Privacy Policy — Utivora", description: "Read how Utivora handles tool inputs, browser processing and technical website information.", type: "WebPage" },
   { path: "/terms-and-conditions", title: "Terms and Conditions — Utivora", description: "Review the terms that apply when using the Utivora website and its utilities.", type: "WebPage" },
   { path: "/disclaimer", title: "Disclaimer — Utivora", description: "Understand the scope and limitations of Utivora's random, developer, text and security tools.", type: "WebPage" },

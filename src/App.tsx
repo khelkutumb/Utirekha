@@ -115,11 +115,52 @@ function ToolRowCard({tool}:{tool:ToolDefinition}) {
   return <Link to={"/tools/"+tool.id} className="tool-row-card"><span><Icon name={tool.icon} size={19}/></span><strong>{tool.name}</strong><i><Icon name="ArrowUpRight" size={14}/></i></Link>;
 }
 function FeaturedTool({tool}:{tool:ToolDefinition}) {
-  const [length,setLength] = useState(16);const [upper,setUpper]=useState(true);const [lower,setLower]=useState(true);const [nums,setNums]=useState(true);const [symbols,setSymbols]=useState(true);const [password,setPassword]=useState("");const [visible,setVisible]=useState(false);
-  const generate=()=>{let sets=[upper?"ABCDEFGHJKLMNPQRSTUVWXYZ":"","abcdefghijkmnopqrstuvwxyz".length && lower?"abcdefghijkmnopqrstuvwxyz":"","23456789".length && nums?"23456789":"",symbols?"!@#$%&*+-=?":""] as string[];sets=sets.filter(Boolean);if(!sets.length){setPassword("");return;}const chars=sets.map(s=>s[Math.floor(Math.random()*s.length)]);const pool=sets.join("");const bytes=new Uint32Array(Math.max(0,length-chars.length));crypto.getRandomValues(bytes);for(let i=0;i<bytes.length;i++)chars.push(pool[bytes[i]%pool.length]);for(let i=chars.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[chars[i],chars[j]]=[chars[j],chars[i]];}setPassword(chars.join(""));setVisible(false);};
-  return <div className="featured-tool"><div className="featured-label"><span><Icon name="Sparkles" size={12}/> Featured tool</span><Icon name="ShieldCheck" size={28}/></div><h3>{tool.name}</h3><p>Create strong random passwords with customizable options.</p><div className="feature-length"><label htmlFor="feature-len">Length: {length}</label><input id="feature-len" type="range" min="8" max="64" value={length} onChange={(e)=>setLength(Number(e.target.value))}/></div><div className="feature-checks"><label><input type="checkbox" checked={upper} onChange={(e)=>setUpper(e.target.checked)}/> Uppercase</label><label><input type="checkbox" checked={lower} onChange={(e)=>setLower(e.target.checked)}/> Lowercase</label><label><input type="checkbox" checked={nums} onChange={(e)=>setNums(e.target.checked)}/> Numbers</label><label><input type="checkbox" checked={symbols} onChange={(e)=>setSymbols(e.target.checked)}/> Symbols</label></div><button className="button button-primary feature-generate" onClick={generate}>Generate password <Icon name="ArrowRight" size={14}/></button><div className="feature-result"><code>{password ? visible ? password : "•".repeat(password.length) : "Your password will appear here"}</code><button className="icon-button" onClick={()=>setVisible(!visible)} aria-label="Toggle password visibility"><Icon name={visible?"EyeOff":"Eye"} size={15}/></button>{password&&<button className="icon-button" onClick={()=>navigator.clipboard?.writeText(password)} aria-label="Copy password"><Icon name="Copy" size={15}/></button>}</div><Link to={"/tools/"+tool.id} className="feature-open">Open full tool <Icon name="ArrowUpRight" size={13}/></Link></div>;
+  const [length,setLength] = useState(16);
+  const [upper,setUpper]=useState(true);
+  const [lower,setLower]=useState(true);
+  const [nums,setNums]=useState(true);
+  const [symbols,setSymbols]=useState(true);
+  const [password,setPassword]=useState("");
+  const [visible,setVisible]=useState(false);
+  const [copied,setCopied]=useState(false);
+  const secureIndex=(max:number) => {
+    const range=0x100000000;
+    const limit=range-(range%max);
+    const bytes=new Uint32Array(1);
+    do { crypto.getRandomValues(bytes); } while(bytes[0]>=limit);
+    return bytes[0]%max;
+  };
+  const generate=()=>{
+    const sets=[
+      upper?"ABCDEFGHJKLMNPQRSTUVWXYZ":"",
+      lower?"abcdefghijkmnopqrstuvwxyz":"",
+      nums?"23456789":"",
+      symbols?"!@#$%&*+-=?":""
+    ].filter(Boolean);
+    if(!sets.length){setPassword("");return;}
+    const pool=sets.join("");
+    const chars=sets.map((set)=>set[secureIndex(set.length)]);
+    while(chars.length<length)chars.push(pool[secureIndex(pool.length)]);
+    for(let i=chars.length-1;i>0;i--){const j=secureIndex(i+1);[chars[i],chars[j]]=[chars[j],chars[i]];}
+    setPassword(chars.join(""));
+    setVisible(false);
+    setCopied(false);
+  };
+  const copyPassword=async()=>{
+    if(!password)return;
+    try {
+      if(navigator.clipboard?.writeText) await navigator.clipboard.writeText(password);
+      else throw new Error("Clipboard unavailable");
+      setCopied(true);
+    } catch {
+      const field=document.createElement("textarea");
+      field.value=password;field.style.position="fixed";field.style.opacity="0";
+      document.body.appendChild(field);field.select();const copiedOk=document.execCommand("copy");field.remove();
+      setCopied(copiedOk);
+    }
+  };
+  return <div className="featured-tool"><div className="featured-label"><span><Icon name="Sparkles" size={12}/> Featured tool</span><Icon name="ShieldCheck" size={28}/></div><h3>{tool.name}</h3><p>Create strong random passwords with customizable options.</p><div className="feature-length"><label htmlFor="feature-len">Length: {length}</label><input id="feature-len" type="range" min="8" max="64" value={length} onChange={(e)=>setLength(Number(e.target.value))}/></div><div className="feature-checks"><label><input type="checkbox" checked={upper} onChange={(e)=>setUpper(e.target.checked)}/> Uppercase</label><label><input type="checkbox" checked={lower} onChange={(e)=>setLower(e.target.checked)}/> Lowercase</label><label><input type="checkbox" checked={nums} onChange={(e)=>setNums(e.target.checked)}/> Numbers</label><label><input type="checkbox" checked={symbols} onChange={(e)=>setSymbols(e.target.checked)}/> Symbols</label></div><button className="button button-primary feature-generate" onClick={generate}>Generate password <Icon name="ArrowRight" size={14}/></button><div className="feature-result"><code>{password ? visible ? password : "•".repeat(password.length) : "Your password will appear here"}</code><button className="icon-button" onClick={()=>setVisible(!visible)} aria-label="Toggle password visibility"><Icon name={visible?"EyeOff":"Eye"} size={15}/></button><button className="icon-button" onClick={copyPassword} disabled={!password} aria-label="Copy password"><Icon name={copied?"Check":"Copy"} size={15}/></button></div><Link to={"/tools/"+tool.id} className="feature-open">Open full tool <Icon name="ArrowUpRight" size={13}/></Link></div>;
 }
-
 function AllToolsPage() {
   const [params,setParams] = useSearchParams();const [query,setQuery] = useState(params.get("q")||"");const [category,setCategory]=useState("All categories");const [sort,setSort]=useState("Popular first");
   useEffect(()=>{setQuery(params.get("q")||"");},[params]);

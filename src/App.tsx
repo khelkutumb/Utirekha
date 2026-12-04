@@ -114,7 +114,6 @@ function CategoryCard({ category,index }: { category: typeof categories[number];
   </Link>;
 }
 function ToolCard({ tool }: { tool: ToolDefinition }) {
-  const category=categories.find((item)=>item.id===tool.category);
   return <Link to={"/tools/"+tool.id} className="tool-card">
     <span className="tool-card-icon"><Icon name={tool.icon} size={20}/></span>
     <span className="tool-card-content"><strong>{tool.name}</strong><small>{tool.shortDescription}</small></span>

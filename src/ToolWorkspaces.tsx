@@ -142,11 +142,56 @@ function DiceRoller() {
   return <div className="workspace-single"><Panel title="Dice settings" description="Roll standard or custom-sided dice."><div className="field-grid"><Input label="Number of dice" value={qty} onChange={setQty} type="number" min={1} max={50} /><Input label="Sides per die" value={sides} onChange={setSides} type="number" min={2} max={1000} /></div><div className="quick-options">{[4,6,8,10,12,20,100].map((n) => <button className={"chip-button " + (sides === String(n) ? "active" : "")} key={n} onClick={() => setSides(String(n))}>d{n}</button>)}</div><Actions><button className="button button-primary" onClick={roll}>⚄ Roll dice</button><button className="button button-quiet" onClick={() => setRolls([])}>Reset</button></Actions></Panel><Panel title="Roll results">{rolls.length ? <><div className="dice-results">{rolls.map((n, i) => <div className="die" key={i}><span>d{sides}</span><strong>{n}</strong></div>)}</div><div className="total-line"><span>Total</span><strong>{rolls.reduce((a,b) => a+b,0)}</strong></div><CopyAction value={"Rolls: " + rolls.join(", ") + "\nTotal: " + rolls.reduce((a,b) => a+b,0)} label="Copy results" /></> : <div className="empty-state"><span className="empty-icon">⚄</span><p>Your dice results will appear here.</p></div>}</Panel></div>;
 }
 function RandomWheel() {
-  const [entries, setEntries] = useState("Pizza\nSushi\nTacos\nPasta"); const [winner, setWinner] = useState(""); const [rotation, setRotation] = useState(0); const [busy, setBusy] = useState(false);
+  const [entries, setEntries] = useState("Pizza\nSushi\nTacos\nPasta");
+  const [winner, setWinner] = useState("");
+  const [rotation, setRotation] = useState(0);
+  const [busy, setBusy] = useState(false);
   const list = cleanLines(entries).slice(0, 24);
-  const spin = () => { if (list.length < 2 || busy) return; const index = Math.floor(Math.random() * list.length); const target = (360 - (index + .5) * 360 / list.length) % 360; const current = ((rotation % 360) + 360) % 360; setWinner(""); setBusy(true); setRotation(rotation + 1440 + ((target - current + 360) % 360)); window.setTimeout(() => { setWinner(list[index]); setBusy(false); }, 3200); };
-  return <div className="workspace-grid"><Panel title="Wheel entries" description="Add one option per line. Up to 24 entries."><TextArea label="Options" value={entries} onChange={setEntries} rows={7} /><p className="field-help">{list.length} / 24 options</p><Actions><button className="button button-primary" disabled={busy || list.length < 2} onClick={spin}><RefreshCw size={15} /> {busy ? "Spinning…" : "Spin the wheel"}</button><button className="button button-quiet" onClick={() => { setEntries(""); setWinner(""); }}>Clear</button></Actions>{list.length < 2 && <Notice error>Add at least two options.</Notice>}</Panel><Panel title="The wheel"><div className="wheel-stage"><div className="wheel-pointer" /><div className="wheel-disc" style={{ transform: "rotate(" + rotation + "deg)" }}>{list.map((item, i) => <div className={"wheel-option " + (i % 2 ? "wheel-dark" : "wheel-light")} key={i} style={{ transform: "rotate(" + (i * 360 / Math.max(list.length, 1)) + "deg)" }}><span>{item.slice(0, 18)}</span></div>)}</div></div>{winner && <div className="winner-banner"><span>Selected result</span><strong>{winner}</strong></div>}</Panel></div>;
+  const background = list.length
+    ? "conic-gradient(" + list.map((_, i) => (i % 2 ? "#242424" : "#f0f0f0") + " " + (i * 360 / list.length) + "deg " + ((i + 1) * 360 / list.length) + "deg").join(", ") + ")"
+    : "var(--surface-2)";
+  const spin = () => {
+    if (list.length < 2 || busy) return;
+    const index = Math.floor(Math.random() * list.length);
+    const target = (360 - (index + 0.5) * 360 / list.length) % 360;
+    const current = ((rotation % 360) + 360) % 360;
+    setWinner("");
+    setBusy(true);
+    setRotation(rotation + 1440 + ((target - current + 360) % 360));
+    window.setTimeout(() => { setWinner(list[index]); setBusy(false); }, 3200);
+  };
+  const removeWinner = () => {
+    if (!winner) return;
+    const next = [...list];
+    const index = next.indexOf(winner);
+    if (index >= 0) next.splice(index, 1);
+    setEntries(next.join("\n"));
+    setWinner("");
+  };
+  const reset = () => { setEntries("Pizza\nSushi\nTacos\nPasta"); setWinner(""); setRotation(0); };
+  return <div className="workspace-grid">
+    <Panel title="Wheel entries" description="Add one option per line. Up to 24 entries.">
+      <TextArea label="Options" value={entries} onChange={(v) => { setEntries(v); setWinner(""); }} rows={7} />
+      <p className="field-help">{list.length} / 24 options</p>
+      <Actions>
+        <button className="button button-primary" disabled={busy || list.length < 2} onClick={spin}><RefreshCw size={15} /> {busy ? "Spinning…" : "Spin the wheel"}</button>
+        <button className="button button-quiet" disabled={busy} onClick={reset}><RotateCcw size={14} /> Reset wheel</button>
+      </Actions>
+      {list.length < 2 && <Notice error>Add at least two options to spin the wheel.</Notice>}
+    </Panel>
+    <Panel title="The wheel">
+      <div className="wheel-stage">
+        <div className="wheel-pointer" />
+        <div className="wheel-disc" style={{ transform: "rotate(" + rotation + "deg)", background }}>
+          {list.map((item, i) => <div className={"wheel-option " + (i % 2 ? "wheel-dark" : "wheel-light")} key={i} style={{ transform: "rotate(" + (i * 360 / list.length) + "deg)" }}><span>{item.slice(0, 18)}</span></div>)}
+        </div>
+      </div>
+      {winner && <div className="winner-banner"><span>Selected result</span><strong>{winner}</strong><button className="button button-quiet button-small" onClick={removeWinner}><TrashIcon /> Remove selected entry</button></div>}
+    </Panel>
+  </div>;
 }
+function TrashIcon() { return <span aria-hidden="true">×</span>; }
+
 function makeUuid7() {
   const bytes = new Uint8Array(16); crypto.getRandomValues(bytes); let stamp = BigInt(Date.now());
   for (let i = 5; i >= 0; i--) { bytes[i] = Number(stamp & 255n); stamp >>= 8n; }
@@ -266,7 +311,7 @@ function Stopwatch() {
   const [elapsed,setElapsed]=useState(0);const [running,setRunning]=useState(false);const [laps,setLaps]=useState<number[]>([]);const start=useRef(0);
   useEffect(()=>{if(!running)return;const id=window.setInterval(()=>setElapsed(Date.now()-start.current),30);return()=>window.clearInterval(id);},[running]);
   const format=(ms:number)=>{const cs=Math.floor(ms/10)%100;const sec=Math.floor(ms/1000)%60;const min=Math.floor(ms/60000)%60;const hr=Math.floor(ms/3600000);return [hr,min,sec].map((n)=>String(n).padStart(2,"0")).join(":")+"."+String(cs).padStart(2,"0");};
-  return <div className="workspace-single"><Panel title="Stopwatch" description="Measure elapsed time and capture lap times."><div className="timer-display">{format(elapsed)}</div><Actions>{running?<button className="button button-primary" onClick={()=>{setElapsed(Date.now()-start.current);setRunning(false);}}>Pause</button>:<button className="button button-primary" onClick={()=>{start.current=Date.now()-elapsed;setRunning(true);}}>{elapsed?"Resume":"Start"}</button>}{running&&<button className="button button-secondary" onClick={()=>setLaps((p)=>[elapsed,...p])}>Lap</button>}<button className="button button-quiet" onClick={()=>{setRunning(false);setElapsed(0);setLaps([]);}}>Reset</button></Actions>{laps.length>0&&<div className="lap-list"><h4>Lap times</h4>{laps.map((v,i)=><div key={i}><span>Lap {laps.length-i}</span><strong>{format(v)}</strong></div>)}</div>}</Panel></div>;
+  return <div className="workspace-single"><Panel title="Stopwatch" description="Measure elapsed time and capture lap times."><div className="timer-display">{format(elapsed)}</div><Actions>{running?<button className="button button-primary" onClick={()=>{setElapsed(Date.now()-start.current);setRunning(false);}}>Pause</button>:<button className="button button-primary" onClick={()=>{start.current=Date.now()-elapsed;setRunning(true);}}>{elapsed?"Resume":"Start"}</button>}{running&&<button className="button button-secondary" onClick={()=>setLaps((p)=>[elapsed,...p])}>Lap</button>}<button className="button button-quiet" onClick={()=>{setRunning(false);setElapsed(0);setLaps([]);}}>Reset</button></Actions>{laps.length>0&&<div className="lap-list"><h4>Lap times</h4>{laps.map((v,i)=><div key={i}><span>Lap {laps.length-i}</span><strong>{format(v - (laps[i + 1] ?? 0))}</strong></div>)}</div>}</Panel></div>;
 }
 function Countdown() {
   const [minutes,setMinutes]=useState("5");const [seconds,setSeconds]=useState("0");const [remaining,setRemaining]=useState(300);const [running,setRunning]=useState(false);const [set,setSet]=useState(false);

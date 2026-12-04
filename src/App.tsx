@@ -108,7 +108,7 @@ function HomePage() {
 function CategoryCard({ category,index }: { category: typeof categories[number]; index:number }) {
   const count=toolsInCategory(category.id).length;
   return <Link to={"/"+category.slug} className="category-card">
-    <span className="category-card-top"><span className="category-card-icon"><Icon name={category.icon} size={27}/></span><span className="category-index">0{index+1}</span></span>
+    <span className="category-card-top"><span className="category-card-icon"><Icon name={category.icon} size={27}/></span></span>
     <strong>{category.name}</strong><p>{category.description}</p>
     <span className="category-card-bottom"><small>{count} {count===1?"tool":"tools"}</small><span className="card-arrow"><Icon name="ArrowUpRight" size={15}/></span></span>
   </Link>;
@@ -117,7 +117,7 @@ function ToolCard({ tool }: { tool: ToolDefinition }) {
   const category=categories.find((item)=>item.id===tool.category);
   return <Link to={"/tools/"+tool.id} className="tool-card">
     <span className="tool-card-icon"><Icon name={tool.icon} size={20}/></span>
-    <span className="tool-card-content"><small className="tool-card-category">{category?.name}</small><strong>{tool.name}</strong><small>{tool.shortDescription}</small></span>
+    <span className="tool-card-content"><strong>{tool.name}</strong><small>{tool.shortDescription}</small></span>
     <span className="card-arrow"><Icon name="ArrowUpRight" size={15}/></span>
   </Link>;
 }

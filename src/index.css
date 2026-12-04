@@ -288,7 +288,7 @@ img{max-width:100%}
 .wheel-disc:after{content:"";position:absolute;left:calc(50% - 10px);top:calc(50% - 10px);width:20px;height:20px;border-radius:50%;background:var(--text);border:3px solid var(--bg)}
 .wheel-pointer{position:absolute;top:7px;z-index:3;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid var(--text)}
 .wheel-option{position:absolute;left:50%;top:50%;width:50%;height:24px;margin-top:-12px;transform-origin:0 50%;border-top:1px solid var(--line-strong);display:flex;align-items:center;padding-left:38px;font-size:9px;color:var(--text);white-space:nowrap}
-.wheel-light{color:var(--text)}.wheel-dark{color:var(--muted)}
+.wheel-light{color:#111}.wheel-dark{color:#fff}
 .winner-banner{display:grid;text-align:center;gap:5px;margin-top:12px;padding:13px;border:1px solid var(--line-strong);border-radius:11px}
 .winner-banner span{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
 .winner-banner strong{font-size:21px}

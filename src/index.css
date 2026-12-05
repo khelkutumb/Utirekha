@@ -546,7 +546,7 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 
-/* Utivora visual refinement — inspired by the supplied monochrome references */
+/* Utirekha visual refinement — inspired by the supplied monochrome references */
 .header-inner{width:min(1380px,calc(100% - 64px));gap:38px}
 .main-nav{gap:clamp(13px,1.8vw,25px)}
 .main-nav>a,.nav-dropdown>a{font-size:11px;letter-spacing:.05px}
@@ -690,8 +690,8 @@ img, svg { flex-shrink: 0; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 2px solid var(--text); outline-offset: 3px;
 }
-main > section { animation: utivora-page-in .24s ease both; }
-@keyframes utivora-page-in { from { opacity: .75; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+main > section { animation: utirekha-page-in .24s ease both; }
+@keyframes utirekha-page-in { from { opacity: .75; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Remove decorative micro-headings and repeated filler while retaining useful instructions */
 .eyebrow-pill, .section-kicker, .category-index, .tool-card-category, .footer-note,

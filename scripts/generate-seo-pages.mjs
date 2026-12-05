@@ -123,7 +123,7 @@ for (const route of routes) {
 }
 
 const sitemapUrls = routes.map((route) =>
-  `  <url>\n    <loc>${escapeXml(origin + route.path)}</loc>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>\n  </url>`
+  `  <url><loc>${escapeXml(origin + route.path)}</loc></url>`
 ).join("\n");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`;
 await writeFile("dist/sitemap.xml", sitemap, "utf8");

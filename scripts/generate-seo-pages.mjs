@@ -17,21 +17,21 @@ if (categories.length !== 5 || tools.length !== 34) {
 const ids = new Set(tools.map((tool) => tool.id));
 if (ids.size !== tools.length) throw new Error("Duplicate tool slugs detected; refusing to publish an ambiguous sitemap.");
 
-const configuredOrigin = process.env.UTIVORA_SITE_URL || "https://utivora-sfd.pages.dev";
+const configuredOrigin = process.env.UTIREKHA_SITE_URL || "https://utivora-sfd.pages.dev";
 const origin = new URL(configuredOrigin).origin;
-if (!origin.startsWith("https://")) throw new Error("UTIVORA_SITE_URL must be an HTTPS origin.");
+if (!origin.startsWith("https://")) throw new Error("UTIREKHA_SITE_URL must be an HTTPS origin.");
 const routes = [
   { path: "/", title: "Everything You Need. One Powerful Utility Hub", description: "Explore free, browser-first online tools for random choices, developers, text, generators and password security.", type: "WebSite", priority: "1.0", changefreq: "weekly" },
   { path: "/all-tools", title: "Explore All Online Tools", description: "Browse free online utilities by category or find a tool for random choices, text, development and everyday tasks.", type: "CollectionPage", priority: "0.9", changefreq: "weekly" },
-  ...categories.map((c) => ({ path: "/" + c.slug, title: c.name + " — Free Online Tools", description: c.description + " Explore the complete collection of " + c.name.toLowerCase() + " on Utivora.", type: "CollectionPage", category: c, priority: "0.85", changefreq: "weekly" })),
+  ...categories.map((c) => ({ path: "/" + c.slug, title: c.name + " — Free Online Tools", description: c.description + " Explore the complete collection of " + c.name.toLowerCase() + " on Utirekha.", type: "CollectionPage", category: c, priority: "0.85", changefreq: "weekly" })),
   ...tools.map((t) => ({ path: "/tools/" + t.id, title: t.name + " — Free Online Tool", description: t.description, type: "SoftwareApplication", tool: t, priority: "0.8", changefreq: "monthly" })),
-  { path: "/about", title: "About Utivora — Built for a Smarter Web", description: "Learn about Utivora, a browser-first collection of practical online utilities designed to make everyday tasks simpler.", type: "AboutPage", priority: "0.4", changefreq: "monthly" },
-  { path: "/contact", title: "Contact Utivora — Feedback and Support", description: "Find out how to prepare feedback, report an issue or suggest an improvement for Utivora.", type: "ContactPage", priority: "0.4", changefreq: "monthly" },
-  { path: "/help", title: "Utivora Help and Support — Frequently Asked Questions", description: "Get help using Utivora tools, understand browser requirements and learn how to report a problem.", type: "WebPage", priority: "0.5", changefreq: "monthly" },
-  { path: "/privacy-policy", title: "Privacy Policy — Utivora", description: "Read how Utivora handles tool inputs, local browser processing, technical information and privacy.", type: "WebPage", priority: "0.2", changefreq: "yearly" },
-  { path: "/terms-and-conditions", title: "Terms and Conditions — Utivora", description: "Review the terms and conditions for accessing the Utivora website and using its online utilities.", type: "WebPage", priority: "0.2", changefreq: "yearly" },
-  { path: "/disclaimer", title: "Disclaimer — Utivora", description: "Understand the intended uses and limitations of Utivora random, developer, text and security utilities.", type: "WebPage", priority: "0.2", changefreq: "yearly" },
-  { path: "/cookie-policy", title: "Cookie Policy — Utivora", description: "Learn about local browser preferences and technical storage used by the Utivora website.", type: "WebPage", priority: "0.2", changefreq: "yearly" }
+  { path: "/about", title: "About Utirekha — Built for a Smarter Web", description: "Learn about Utirekha, a browser-first collection of practical online utilities designed to make everyday tasks simpler.", type: "AboutPage", priority: "0.4", changefreq: "monthly" },
+  { path: "/contact", title: "Contact Utirekha — Feedback and Support", description: "Find out how to prepare feedback, report an issue or suggest an improvement for Utirekha.", type: "ContactPage", priority: "0.4", changefreq: "monthly" },
+  { path: "/help", title: "Utirekha Help and Support — Frequently Asked Questions", description: "Get help using Utirekha tools, understand browser requirements and learn how to report a problem.", type: "WebPage", priority: "0.5", changefreq: "monthly" },
+  { path: "/privacy-policy", title: "Privacy Policy — Utirekha", description: "Read how Utirekha handles tool inputs, local browser processing, technical information and privacy.", type: "WebPage", priority: "0.2", changefreq: "yearly" },
+  { path: "/terms-and-conditions", title: "Terms and Conditions — Utirekha", description: "Review the terms and conditions for accessing the Utirekha website and using its online utilities.", type: "WebPage", priority: "0.2", changefreq: "yearly" },
+  { path: "/disclaimer", title: "Disclaimer — Utirekha", description: "Understand the intended uses and limitations of Utirekha random, developer, text and security utilities.", type: "WebPage", priority: "0.2", changefreq: "yearly" },
+  { path: "/cookie-policy", title: "Cookie Policy — Utirekha", description: "Learn about local browser preferences and technical storage used by the Utirekha website.", type: "WebPage", priority: "0.2", changefreq: "yearly" }
 ];
 
 const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -41,15 +41,15 @@ const organizationId = origin + "/#organization";
 
 for (const route of routes) {
   const canonical = origin + route.path;
-  const title = route.title + " | Utivora";
+  const title = route.title + " | Utirekha";
   const description = route.description;
   const breadcrumb = [
     { "@type": "ListItem", position: 1, name: "Home", item: origin + "/" },
     ...(route.path === "/" ? [] : [{ "@type": "ListItem", position: 2, name: route.title.replace(/ — .*$/, ""), item: canonical }])
   ];
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "Organization", "@id": organizationId, name: "Utivora", url: origin + "/" },
-    { "@context": "https://schema.org", "@type": "WebSite", "@id": websiteId, name: "Utivora", url: origin + "/", inLanguage: "en", publisher: { "@id": organizationId } },
+    { "@context": "https://schema.org", "@type": "Organization", "@id": organizationId, name: "Utirekha", url: origin + "/" },
+    { "@context": "https://schema.org", "@type": "WebSite", "@id": websiteId, name: "Utirekha", url: origin + "/", inLanguage: "en", publisher: { "@id": organizationId } },
     {
       "@context": "https://schema.org",
       "@type": route.type,
@@ -96,7 +96,7 @@ for (const route of routes) {
     '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />',
     `<link rel="canonical" href="${canonical}" />`,
     '<meta property="og:locale" content="en_US" />',
-    '<meta property="og:site_name" content="Utivora" />',
+    '<meta property="og:site_name" content="Utirekha" />',
     '<meta property="og:type" content="website" />',
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,

@@ -17,7 +17,7 @@ if (categories.length !== 5 || tools.length !== 34) {
 const ids = new Set(tools.map((tool) => tool.id));
 if (ids.size !== tools.length) throw new Error("Duplicate tool slugs detected; refusing to publish an ambiguous sitemap.");
 
-const configuredOrigin = process.env.UTIREKHA_SITE_URL || "https://utivora-sfd.pages.dev";
+const configuredOrigin = process.env.UTIREKHA_SITE_URL || "https://utirekha.pages.dev";
 const origin = new URL(configuredOrigin).origin;
 if (!origin.startsWith("https://")) throw new Error("UTIREKHA_SITE_URL must be an HTTPS origin.");
 const routes = [

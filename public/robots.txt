@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://utivora-sfd.pages.dev/sitemap.xml
+Sitemap: https://utirekha.pages.dev/sitemap.xml

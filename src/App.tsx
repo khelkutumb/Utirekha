@@ -43,7 +43,7 @@ function PageMeta({ title, description, path }: { title: string; description: st
     ogDesc.content = description;
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.appendChild(canonical); }
-    canonical.href = siteOrigin + path;
+    canonical.href = siteOrigin + (path === "/" ? "/" : path.replace(/\/+$/u, "") + "/");
     return () => {};
   }, [title, description, path]);
   return null;

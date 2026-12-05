@@ -28,3 +28,7 @@ Tool inputs are processed in the browser. The current site does not require acco
 Cloudflare Pages build command: `npm run build`
 Build output directory: `dist`
 Production branch: `main`
+
+## Production deployment
+
+Production site: https://utirekha.pages.dev

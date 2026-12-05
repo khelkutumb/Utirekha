@@ -1,4 +1,4 @@
-# Utivora
+# Utirekha
 
 A browser-first collection of 34 online utilities built with React, TypeScript and Vite.
 

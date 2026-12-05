@@ -38,9 +38,10 @@ const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&l
 const escapeXml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 const websiteId = origin + "/#website";
 const organizationId = origin + "/#organization";
+const canonicalPath = (routePath) => routePath === "/" ? "/" : routePath.replace(/\/+$/u, "") + "/";
 
 for (const route of routes) {
-  const canonical = origin + route.path;
+  const canonical = origin + canonicalPath(route.path);
   const title = route.title + " | Utirekha";
   const description = route.description;
   const breadcrumb = [
@@ -123,7 +124,7 @@ for (const route of routes) {
 }
 
 const sitemapUrls = routes.map((route) =>
-  `  <url><loc>${escapeXml(origin + route.path)}</loc></url>`
+  `  <url><loc>${escapeXml(origin + canonicalPath(route.path))}</loc></url>`
 ).join("\n");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`;
 await writeFile("dist/sitemap.xml", sitemap, "utf8");

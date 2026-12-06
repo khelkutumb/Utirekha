@@ -109,7 +109,7 @@ for (const route of routes) {
     ...jsonLd.map((item) => `<script type="application/ld+json">${JSON.stringify(item).replaceAll("<", "\\u003c")}</script>`)
   ].join("\n    ");
 
-  const html = template
+  let html = template
     .replace(/<title>.*?<\/title>/s, "")
     .replace(/<meta name="description"[^>]*>/g, "")
     .replace(/<meta name="robots"[^>]*>/g, "")

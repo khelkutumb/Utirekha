@@ -28,6 +28,7 @@
 }
 .utirekha-ad-frame iframe {
   max-width: 100%;
+  height: auto;
   border: 0;
 }
 .utirekha-ad-frame-native {

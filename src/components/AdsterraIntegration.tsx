@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 type AdConsent = "accepted" | "rejected" | null;
@@ -81,7 +81,21 @@ export default function AdsterraIntegration() {
   const currentPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   const [consent, setConsent] = useState<AdConsent>(readConsent);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 767px)").matches);
   const bannerHost = useRef<HTMLDivElement>(null);
+  const placement = useMemo<BannerPlacement | undefined>(() => {
+    const current = BANNERS[currentPath];
+    if (currentPath === "/" && isMobile && current) {
+      return { key: "ef167d0c7b794a63bb249e19b2479a4f", src: "https://bauval.org/22/ef167d0c7b794a63bb249e19b2479a4f", width: 320, height: 50, label: "320 × 50 mobile banner" };
+    }
+    return current;
+  }, [currentPath, isMobile]);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const openSettings = () => setSettingsOpen(true);
@@ -113,7 +127,6 @@ export default function AdsterraIntegration() {
 
   useEffect(() => {
     const host = bannerHost.current;
-    const placement = BANNERS[currentPath];
     if (!host || consent !== "accepted" || !placement) {
       if (host) host.replaceChildren();
       return;
@@ -155,7 +168,7 @@ export default function AdsterraIntegration() {
       const adWindow = window as Window & { atOptions?: Record<string, unknown> };
       if (adWindow.atOptions?.key === placement.key) delete adWindow.atOptions;
     };
-  }, [consent, currentPath]);
+  }, [consent, placement]);
 
   const saveChoice = (choice: Exclude<AdConsent, null>) => {
     try {
@@ -171,7 +184,6 @@ export default function AdsterraIntegration() {
     setSettingsOpen(false);
   };
 
-  const placement = BANNERS[currentPath];
   const showSmartlink = consent === "accepted" && [
     "/about", "/contact", "/help", "/privacy-policy",
     "/terms-and-conditions", "/disclaimer", "/cookie-policy"

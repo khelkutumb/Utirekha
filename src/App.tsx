@@ -69,7 +69,7 @@ function Footer() {
   return <footer className="site-footer"><div className="footer-main"><div className="footer-brand-block"><Brand /><p>Smart tools. Smarter you.</p><span className="footer-note">A practical utility hub for everyday work.</span></div><div className="footer-column"><h4>Explore</h4><Link to="/all-tools">All Tools</Link>{categories.map((c) => <Link to={"/" + c.slug} key={c.id}>{c.name}</Link>)}</div><div className="footer-column"><h4>Company</h4><Link to="/about">About Us</Link><Link to="/contact">Contact</Link><Link to="/help">Help &amp; Support</Link><Link to="/help#report">Report an Issue</Link><a href="mailto:khelkutumb@gmail.com?subject=Utirekha%20support">Email support</a></div><div className="footer-column"><h4>Legal</h4><Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms-and-conditions">Terms &amp; Conditions</Link><Link to="/disclaimer">Disclaimer</Link><Link to="/cookie-policy">Cookie Policy</Link><button type="button" className="footer-ad-settings" onClick={() => window.dispatchEvent(new Event("utirekha:open-ad-settings"))}>Ad settings</button></div><div className="footer-social"><a href="https://github.com/khelkutumb/Utirekha" target="_blank" rel="noreferrer" aria-label="Utirekha source repository"><Icon name="Github" size={18}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Utirekha. All rights reserved.</span><span>Built for a smarter web. <i /> Free to use <i /> No sign-up required</span></div></footer>;
 }
 function SiteShell({ theme, setTheme }: { theme: "dark" | "light"; setTheme: (v: "dark" | "light") => void }) {
-  return <><Header theme={theme} setTheme={setTheme}/><main><Routes>
+  return <><Header theme={theme} setTheme={setTheme}/><AdsterraIntegration/><main><Routes>
     <Route path="/" element={<HomePage/>}/>
     <Route path="/all-tools" element={<AllToolsPage/>}/>
     <Route path="/tools/:toolId" element={<ToolPage/>}/>
@@ -82,7 +82,7 @@ function SiteShell({ theme, setTheme }: { theme: "dark" | "light"; setTheme: (v:
     <Route path="/disclaimer" element={<StaticPage page="disclaimer"/>}/>
     <Route path="/cookie-policy" element={<StaticPage page="cookies"/>}/>
     <Route path="*" element={<NotFound/>}/>
-  </Routes><AdsterraIntegration/></main><Footer/></>;
+  </Routes></main><Footer/></>;
 }
 function App() {
   const [theme,setTheme] = useState<"dark"|"light">(() => { try { return (localStorage.getItem("utirekha-theme") ?? localStorage.getItem("utivora-theme")) === "light" ? "light" : "dark"; } catch { return "dark"; } });

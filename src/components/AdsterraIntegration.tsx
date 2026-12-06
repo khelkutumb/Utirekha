@@ -83,6 +83,13 @@ export default function AdsterraIntegration() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 767px)").matches);
   const bannerHost = useRef<HTMLDivElement>(null);
+  const placement = useMemo<BannerPlacement | undefined>(() => {
+    const current = BANNERS[currentPath];
+    if (currentPath === "/" && isMobile && current) {
+      return { key: "ef167d0c7b794a63bb249e19b2479a4f", src: "https://bauval.org/22/ef167d0c7b794a63bb249e19b2479a4f", width: 320, height: 50, label: "320 × 50 mobile banner" };
+    }
+    return current;
+  }, [currentPath, isMobile]);
   useEffect(() => {
     const media = window.matchMedia("(max-width: 767px)");
     const update = () => setIsMobile(media.matches);
@@ -178,13 +185,6 @@ export default function AdsterraIntegration() {
     setSettingsOpen(false);
   };
 
-  const placement = useMemo<BannerPlacement | undefined>(() => {
-    const current = BANNERS[currentPath];
-    if (currentPath === "/" && isMobile && current) {
-      return { key: "ef167d0c7b794a63bb249e19b2479a4f", src: "https://bauval.org/22/ef167d0c7b794a63bb249e19b2479a4f", width: 320, height: 50, label: "320 × 50 mobile banner" };
-    }
-    return current;
-  }, [currentPath, isMobile]);
   const showSmartlink = consent === "accepted" && [
     "/about", "/contact", "/help", "/privacy-policy",
     "/terms-and-conditions", "/disclaimer", "/cookie-policy"

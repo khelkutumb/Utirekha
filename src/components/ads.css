@@ -100,3 +100,18 @@
   .utirekha-ad-frame { max-width: 100%; }
   .utirekha-sponsored-link { width: calc(100% - 24px); }
 }
+
+.footer-ad-settings {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted, #aaa);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+}
+.footer-ad-settings:hover { color: var(--text, #fff); text-decoration: underline; text-underline-offset: 3px; }
+.footer-ad-settings:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

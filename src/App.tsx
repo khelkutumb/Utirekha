@@ -33,13 +33,13 @@ function Icon({ name, size = 20, strokeWidth = 1.8 }: { name: string; size?: num
 }
 function PageMeta({ title, description, path }: { title: string; description: string; path: string }) {
   useEffect(() => {
-    document.title = title + " | Utirekha";
+    document.title = "Utirekha | " + title;
     let meta = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
     if (!meta) { meta = document.createElement("meta"); meta.name = "description"; document.head.appendChild(meta); }
     meta.content = description;
     let og = document.querySelector('meta[property="og:title"]') as HTMLMetaElement | null;
     if (!og) { og = document.createElement("meta"); og.setAttribute("property","og:title"); document.head.appendChild(og); }
-    og.content = title + " | Utirekha";
+    og.content = "Utirekha | " + title;
     let ogDesc = document.querySelector('meta[property="og:description"]') as HTMLMetaElement | null;
     if (!ogDesc) { ogDesc = document.createElement("meta"); ogDesc.setAttribute("property","og:description"); document.head.appendChild(ogDesc); }
     ogDesc.content = description;

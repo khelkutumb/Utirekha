@@ -144,7 +144,7 @@ for (const route of routes) {
         ? '<section><h2>Tools in this category</h2><p>Choose a tool below to open its dedicated workspace and instructions.</p></section>'
         : '<section><h2>Explore the tool collection</h2><p>Open a tool to see its purpose, supported inputs and usage guidance. Tool pages have their own URLs so you can bookmark and share the exact utility you need.</p></section>') +
     '<nav aria-label="Explore Utirekha tools"><h2>' + (route.tool ? "Related tools" : route.category ? "Tools in this category" : "Explore tools") + '</h2><ul>' + linkList + '</ul><p><a href="/all-tools/">Browse all tools</a> · <a href="/about/">About Utirekha</a> · <a href="/help/">Help and support</a></p></nav></main>';
-  const rootPattern = /<div id="root"><\\/div>/u;
+  const rootPattern = /<div id="root"><\/div>/u;
   if (!rootPattern.test(html)) throw new Error("Could not find the application root while prerendering " + route.path);
   html = html.replace(rootPattern, '<div id="root">' + fallback + "</div>");
 

@@ -119,6 +119,35 @@ for (const route of routes) {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")
     .replace("</head>", meta + "\n  </head>");
 
+  const linkedTools = route.tool
+    ? tools.filter((tool) => tool.category === route.tool.category && tool.id !== route.tool.id).slice(0, 8)
+    : route.category
+      ? tools.filter((tool) => tool.category === route.category.id)
+      : route.path === "/all-tools" || route.path === "/"
+        ? tools.slice(0, 34)
+        : tools.slice(0, 6);
+  const linkList = linkedTools.map((tool) => '<li><a href="/tools/' + escapeHtml(tool.id) + '/">' + escapeHtml(tool.name) + '</a> — ' + escapeHtml(tool.shortDescription) + '</li>').join("");
+  const fallbackIntro = route.tool
+    ? route.tool.description + " " + route.tool.shortDescription
+    : route.category
+      ? route.category.description + " Browse the tools in this category and open the one that matches your task."
+      : route.path === "/all-tools"
+        ? "Browse the complete collection of 34 free online tools. Choose a category or open a tool directly to see what it does and how to use it."
+        : route.path === "/"
+          ? "Utirekha brings practical online utilities together in one place. Explore tools for random choices, developer workflows, text editing, generators and password security."
+          : route.description;
+  const fallback = '<main class="seo-prerender-fallback"><h1>' + escapeHtml(route.tool ? route.tool.name : route.category ? route.category.name + " tools" : route.path === "/" ? "Free online tools for everyday tasks" : route.title) + '</h1>' +
+    '<p>' + escapeHtml(fallbackIntro) + '</p>' +
+    (route.tool
+      ? '<section><h2>What this tool does</h2><p>' + escapeHtml(route.tool.description) + '</p><h2>How to use this tool</h2><ol><li>Open the tool and read the input labels and available settings.</li><li>Enter or select the information required for your task.</li><li>Run the tool and review the result before copying or downloading it.</li></ol><p>' + escapeHtml(route.tool.shortDescription) + '</p></section>'
+      : route.category
+        ? '<section><h2>Tools in this category</h2><p>Choose a tool below to open its dedicated workspace and instructions.</p></section>'
+        : '<section><h2>Explore the tool collection</h2><p>Open a tool to see its purpose, supported inputs and usage guidance. Tool pages have their own URLs so you can bookmark and share the exact utility you need.</p></section>') +
+    '<nav aria-label="Explore Utirekha tools"><h2>' + (route.tool ? "Related tools" : route.category ? "Tools in this category" : "Explore tools") + '</h2><ul>' + linkList + '</ul><p><a href="/all-tools/">Browse all tools</a> · <a href="/about/">About Utirekha</a> · <a href="/help/">Help and support</a></p></nav></main>';
+  const rootPattern = /<div id="root"><\\/div>/u;
+  if (!rootPattern.test(html)) throw new Error("Could not find the application root while prerendering " + route.path);
+  html = html.replace(rootPattern, '<div id="root">' + fallback + "</div>");
+
   const output = route.path === "/" ? "dist/index.html" : path.join("dist", route.path.slice(1), "index.html");
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, html, "utf8");

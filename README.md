@@ -32,3 +32,15 @@ Production branch: `main`
 ## Production deployment
 
 Production site: https://utirekha.pages.dev
+
+## Advertising
+
+Adsterra placements are integrated through `src/components/AdsterraIntegration.tsx`.
+Optional advertising scripts load only after the visitor accepts advertising. The footer
+contains an **Ad settings** control so visitors can change their choice. Rejecting ads
+keeps the utility tools available and prevents the Adsterra scripts from loading.
+
+The integration uses the publisher-provided banner, native, smartlink, popunder and
+social-bar placements. Utility workspace routes are intentionally kept free of
+banner and native ad placements. See [the integration notes](docs/ADSTERRA-INTEGRATION.md)
+for the placement map and verification checklist.

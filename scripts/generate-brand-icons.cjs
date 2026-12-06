@@ -35,8 +35,8 @@ if (fs.existsSync(pngPath)) {
   header.writeUInt16LE(1, 2);
   header.writeUInt16LE(1, 4);
   const entry = Buffer.alloc(16);
-  entry.writeUInt8(0, 0); // 0 means 256px; PNG dimensions are read from the embedded image.
-  entry.writeUInt8(0, 1);
+  entry.writeUInt8(96, 0);
+  entry.writeUInt8(96, 1);
   entry.writeUInt8(0, 2);
   entry.writeUInt8(0, 3);
   entry.writeUInt16LE(1, 4);

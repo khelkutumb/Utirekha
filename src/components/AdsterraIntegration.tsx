@@ -127,7 +127,6 @@ export default function AdsterraIntegration() {
 
   useEffect(() => {
     const host = bannerHost.current;
-    const placement = BANNERS[currentPath];
     if (!host || consent !== "accepted" || !placement) {
       if (host) host.replaceChildren();
       return;

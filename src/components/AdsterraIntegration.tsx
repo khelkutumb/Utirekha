@@ -78,7 +78,7 @@ function readConsent(): AdConsent {
 
 export default function AdsterraIntegration() {
   const { pathname } = useLocation();
-  const currentPath = pathname.replace(/\\/+$/u, "") || "/";
+  const currentPath = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   const [consent, setConsent] = useState<AdConsent>(readConsent);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const bannerHost = useRef<HTMLDivElement>(null);

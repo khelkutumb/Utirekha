@@ -42,7 +42,8 @@ const canonicalPath = (routePath) => routePath === "/" ? "/" : routePath.replace
 
 for (const route of routes) {
   const canonical = origin + canonicalPath(route.path);
-  const title = route.title + " | Utirekha";
+  const cleanTitle = route.title.replace(/^Utirekha\s*[|—–-]\s*/u, "").replace(/\s*[—–]\s*/gu, " | ").replace(/\s*[|]\s*Utirekha$/u, "");
+  const title = "Utirekha | " + cleanTitle;
   const description = route.description;
   const breadcrumb = [
     { "@type": "ListItem", position: 1, name: "Home", item: origin + "/" },

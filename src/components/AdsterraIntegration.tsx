@@ -78,6 +78,7 @@ function readConsent(): AdConsent {
 
 export default function AdsterraIntegration() {
   const { pathname } = useLocation();
+  const currentPath = pathname.replace(/\\/+$/u, "") || "/";
   const [consent, setConsent] = useState<AdConsent>(readConsent);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const bannerHost = useRef<HTMLDivElement>(null);
@@ -112,7 +113,7 @@ export default function AdsterraIntegration() {
 
   useEffect(() => {
     const host = bannerHost.current;
-    const placement = BANNERS[pathname];
+    const placement = BANNERS[currentPath];
     if (!host || consent !== "accepted" || !placement) {
       if (host) host.replaceChildren();
       return;
@@ -154,7 +155,7 @@ export default function AdsterraIntegration() {
       const adWindow = window as Window & { atOptions?: Record<string, unknown> };
       if (adWindow.atOptions?.key === placement.key) delete adWindow.atOptions;
     };
-  }, [consent, pathname]);
+  }, [consent, currentPath]);
 
   const saveChoice = (choice: Exclude<AdConsent, null>) => {
     try {
@@ -170,11 +171,11 @@ export default function AdsterraIntegration() {
     setSettingsOpen(false);
   };
 
-  const placement = BANNERS[pathname];
+  const placement = BANNERS[currentPath];
   const showSmartlink = consent === "accepted" && [
     "/about", "/contact", "/help", "/privacy-policy",
     "/terms-and-conditions", "/disclaimer", "/cookie-policy"
-  ].includes(pathname);
+  ].includes(currentPath);
 
   return (
     <>

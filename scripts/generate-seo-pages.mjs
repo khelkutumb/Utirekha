@@ -198,7 +198,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 await writeFile("dist/sitemap.xml", sitemap, "utf8");
 await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${origin}/sitemap.xml\n`, "utf8");
 
-const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/gu)].map((match) => match[1].trim());
+const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => match[1].trim());
 const expectedLocations = routes.map((route) => origin + canonicalPath(route.path));
 if (sitemapLocations.length !== routes.length || new Set(sitemapLocations).size !== sitemapLocations.length) {
   throw new Error("Generated sitemap must contain one unique URL for every public route.");

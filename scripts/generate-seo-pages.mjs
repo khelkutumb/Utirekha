@@ -34,6 +34,15 @@ const routes = [
   { path: "/cookie-policy", title: "Cookie Policy — Utirekha", description: "Learn about local browser preferences and technical storage used by the Utirekha website.", type: "WebPage", priority: "0.2", changefreq: "yearly" }
 ];
 
+const routePaths = routes.map((route) => route.path);
+const routeTitles = routes.map((route) => route.title);
+if (new Set(routePaths).size !== routes.length) throw new Error("Duplicate public route paths detected; refusing to generate an ambiguous sitemap.");
+if (new Set(routeTitles).size !== routes.length) throw new Error("Public route titles must be unique.");
+if (routes.some((route) => !route.path.startsWith("/") || (route.path !== "/" && route.path.endsWith("/")) || !route.description.trim())) {
+  throw new Error("Every public route must have a normalized path and a non-empty description.");
+}
+if (routes.length !== 48) throw new Error("Expected 48 public SEO routes; found " + routes.length + ".");
+
 const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const escapeXml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 const websiteId = origin + "/#website";
@@ -189,4 +198,30 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 await writeFile("dist/sitemap.xml", sitemap, "utf8");
 await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${origin}/sitemap.xml\n`, "utf8");
 
-console.log(`Generated ${routes.length} SEO-ready HTML routes, sitemap entries and robots.txt for ${origin}.`);
+const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/gu)].map((match) => match[1].trim());
+const expectedLocations = routes.map((route) => origin + canonicalPath(route.path));
+if (sitemapLocations.length !== routes.length || new Set(sitemapLocations).size !== sitemapLocations.length) {
+  throw new Error("Generated sitemap must contain one unique URL for every public route.");
+}
+if (expectedLocations.some((url) => !sitemapLocations.includes(url))) {
+  throw new Error("Generated sitemap is missing one or more canonical public routes.");
+}
+const robots = await readFile("dist/robots.txt", "utf8");
+if (!robots.includes("User-agent: *") || !robots.includes("Allow: /") || !robots.includes("Sitemap: " + origin + "/sitemap.xml")) {
+  throw new Error("Generated robots.txt must allow public crawling and reference the canonical sitemap.");
+}
+for (const route of routes) {
+  const output = route.path === "/" ? "dist/index.html" : path.join("dist", route.path.slice(1), "index.html");
+  const generated = await readFile(output, "utf8");
+  const canonical = origin + canonicalPath(route.path);
+  const required = [
+    "<title>",
+    '<meta name="description" content="' + escapeHtml(route.description) + '" />',
+    '<link rel="canonical" href="' + canonical + '" />',
+    "<h1>"
+  ];
+  for (const token of required) {
+    if (!generated.includes(token)) throw new Error("Generated page " + route.path + " is missing required SEO content: " + token);
+  }
+}
+console.log("Verified " + routes.length + " unique prerendered pages, canonical sitemap URLs, route descriptions and robots.txt for " + origin + ".");

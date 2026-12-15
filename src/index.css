@@ -799,3 +799,22 @@ main > section { animation: utirekha-page-in .24s ease both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Professional utility UI refinement */
+:root { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+body { font-size:16px; line-height:1.55; }
+.site-header { background:var(--bg); backdrop-filter:none; }
+.button,.theme-toggle,.icon-button,.tool-panel,.tool-card,.category-card,.search-popover,.dropdown-menu,.tool-hero-icon { border-radius:6px; box-shadow:none; }
+.button { min-height:44px; }
+.hero-section { min-height:0; padding-top:32px; padding-bottom:28px; gap:24px; }
+.hero-copy h1 { font-size:clamp(34px,4.5vw,56px); letter-spacing:-.055em; line-height:1.06; }
+.eyebrow-pill { border-radius:4px; background:transparent; }
+.hero-search { border-radius:6px; }
+.tool-panel { background:var(--surface); border:1px solid var(--line); }
+.tool-hero { padding-top:28px; padding-bottom:26px; }
+.tool-panel input,.tool-panel textarea,.tool-panel select,.search-popover-form { border-radius:6px; }
+.button:hover:not(:disabled) { transform:none; }
+:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
+@media(max-width:760px){ .page-container{width:calc(100% - 32px)}.hero-section{padding-top:24px;padding-bottom:20px;grid-template-columns:1fr}.hero-copy h1{font-size:clamp(32px,9vw,42px)}.button{width:100%}.mobile-menu-button{min-width:44px;min-height:44px} }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
